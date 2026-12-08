@@ -1,0 +1,23 @@
+# Generated for LunarixPVO. The plugin copies this folder to plugins/ItemsAdder/contents/lunarixpvo
+# on first start; run /iazip afterwards. ItemsAdder 4.0.8 and older use `display_name` instead of `name`.
+info:
+  namespace: lunarixpvo
+items:
+  pvo_weak:
+    name: "&aПВО (Слабая)"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/pvo_weak
+  pvo_medium:
+    name: "&eПВО (Средняя)"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/pvo_medium
+  pvo_strong:
+    name: "&cПВО (Мощная)"
+    resource:
+      material: PAPER
+      generate: false
+      model_path: item/pvo_strong
