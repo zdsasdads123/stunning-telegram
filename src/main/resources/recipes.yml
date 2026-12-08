@@ -1,0 +1,152 @@
+# ╔════════════════════════════════════════════════════════════════════╗
+# ║                  LunarixJackpack — рецепты крафта                  ║
+# ╚════════════════════════════════════════════════════════════════════╝
+# Все рецепты собираются на верстаке 3×3. Цепочка специально длинная:
+#   детали I уровня → Слабый джетпак → детали II уровня → Средний джетпак
+#   → детали III уровня → Высокий джетпак.
+# Каждый следующий джетпак собирается ИЗ предыдущего (зачарования и отделка переносятся).
+#
+# shape       — до 3 строк по 3 символа, пробел = пустая клетка.
+# ingredients — символ: предмет. Предмет — это
+#                 материал Minecraft:       IRON_BLOCK, DIAMOND, ...
+#                 деталь из config.yml:     component:<id>
+#                 джетпак:                  jetpack:<weak|medium|high>
+# amount      — сколько предметов получается (по умолчанию 1).
+# enabled     — false, чтобы отключить рецепт.
+# Плагин проверяет каждую клетку: обычный железный самородок не заменит деталь,
+# а обычный нагрудник — джетпак. После правки: /jetpack reload
+
+recipes:
+  # ───────────── Детали I уровня ─────────────
+  control_chip:
+    result: component:control_chip
+    shape:
+      - "GRG"
+      - "CDC"
+      - "GOG"
+    ingredients:
+      G: GOLD_INGOT
+      R: REDSTONE_BLOCK
+      C: COMPARATOR
+      D: DIAMOND
+      O: OBSERVER
+
+  fuel_tank:
+    result: component:fuel_tank
+    shape:
+      - "IGI"
+      - "IRI"
+      - "IBI"
+    ingredients:
+      I: IRON_INGOT
+      G: TINTED_GLASS
+      R: REDSTONE_BLOCK
+      B: BUCKET
+
+  jet_engine:
+    result: component:jet_engine
+    shape:
+      - "IPI"
+      - "BFB"
+      - "IHI"
+    ingredients:
+      I: IRON_BLOCK
+      P: PISTON
+      B: BLAZE_ROD
+      F: BLAST_FURNACE
+      H: HOPPER
+
+  # ───────────── Слабый джетпак ─────────────
+  weak_jetpack:
+    result: jetpack:weak
+    shape:
+      - "LCL"
+      - "TAT"
+      - "EFE"
+    ingredients:
+      L: LEATHER
+      C: component:control_chip
+      T: component:fuel_tank
+      A: IRON_CHESTPLATE
+      E: component:jet_engine
+      F: FLINT_AND_STEEL
+
+  # ───────────── Детали II уровня ─────────────
+  reinforced_engine:
+    result: component:reinforced_engine
+    shape:
+      - "ODO"
+      - "MEM"
+      - "ODO"
+    ingredients:
+      O: OBSIDIAN
+      D: DIAMOND
+      M: MAGMA_CREAM
+      E: component:jet_engine
+
+  nav_module:
+    result: component:nav_module
+    shape:
+      - "AYA"
+      - "ECE"
+      - "AKA"
+    ingredients:
+      A: AMETHYST_SHARD
+      Y: ENDER_EYE
+      E: EMERALD
+      C: component:control_chip
+      K: COMPASS
+
+  # ───────────── Средний джетпак ─────────────
+  medium_jetpack:
+    result: jetpack:medium
+    shape:
+      - "DND"
+      - "RWR"
+      - "TAT"
+    ingredients:
+      D: DIAMOND_BLOCK
+      N: component:nav_module
+      R: component:reinforced_engine
+      W: jetpack:weak
+      T: component:fuel_tank
+      A: DIAMOND_CHESTPLATE
+
+  # ───────────── Детали III уровня ─────────────
+  plasma_engine:
+    result: component:plasma_engine
+    shape:
+      - "EPE"
+      - "SRS"
+      - "EPE"
+    ingredients:
+      E: END_ROD
+      P: PHANTOM_MEMBRANE
+      S: SHULKER_SHELL
+      R: component:reinforced_engine
+
+  energy_core:
+    result: component:energy_core
+    shape:
+      - "GCG"
+      - "CSC"
+      - "GCG"
+    ingredients:
+      G: GLOWSTONE
+      C: END_CRYSTAL
+      S: NETHER_STAR
+
+  # ───────────── Высокий джетпак ─────────────
+  high_jetpack:
+    result: jetpack:high
+    shape:
+      - "NKN"
+      - "PMP"
+      - "TYT"
+    ingredients:
+      N: NETHERITE_INGOT
+      K: component:energy_core
+      P: component:plasma_engine
+      M: jetpack:medium
+      T: component:fuel_tank
+      Y: ELYTRA

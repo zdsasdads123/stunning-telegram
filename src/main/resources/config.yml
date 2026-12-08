@@ -1,0 +1,209 @@
+# ╔════════════════════════════════════════════════════════════════════╗
+# ║                 LunarixJackpack — джетпаки для Paper               ║
+# ╚════════════════════════════════════════════════════════════════════╝
+# Как летать:
+#  1. Наденьте джетпак в слот нагрудника и положите топливо в инвентарь.
+#  2. Shift + Прыжок — джетпак включается и подбрасывает вас на launch-height блоков.
+#     Дальше полёт как в творческом режиме: Пробел — вверх, Shift — вниз,
+#     двойной Пробел — снова взлететь, если вы приземлились, не выключив джетпак.
+#  3. Приземлитесь на блок и снова нажмите Shift + Прыжок — джетпак выключится.
+#
+# Рецепты крафта лежат в recipes.yml, в игре их показывает /jetpack recipes.
+# Текст поддерживает MiniMessage: https://docs.advntr.dev/minimessage/format.html
+# После правки: /jetpack reload
+
+# На сколько блоков подбрасывает при включении.
+launch-height: 5.0
+
+# Защита от случайного двойного нажатия: пауза между включением и выключением (мс).
+toggle-cooldown-ms: 750
+
+# Включённый джетпак, стоящий на земле, тратит топливо медленнее:
+# 0.25 — в 4 раза меньше, 0 — не тратит совсем, 1 — как в полёте.
+idle-fuel-multiplier: 0.25
+
+# Аварийное снижение: если в воздухе кончилось топливо или джетпак сняли,
+# игрок получает «Плавное падение», пока не приземлится (но не дольше max-seconds).
+emergency-landing:
+  enabled: true
+  max-seconds: 60
+
+# Когда топлива остаётся меньше стольких секунд полёта — индикатор краснеет и пищит.
+low-fuel-warning-seconds: 15
+
+# Частицы выхлопа из сопел.
+particles: true
+
+# Миры, в которых джетпаки не работают (названия миров).
+disabled-worlds: []
+
+# Топливо. МАТЕРИАЛ: сколько единиц топлива даёт один предмет.
+# Сжигается прямо из инвентаря (сначала левая рука) в порядке этого списка.
+fuel:
+  REDSTONE: 10        # редстоун
+  REDSTONE_BLOCK: 90  # блок редстоуна (= 9 редстоуна)
+  GLOWSTONE: 45       # блок светокамня
+
+# Три уровня джетпаков.
+#   material        — нагрудник-основа (его защита сохраняется)
+#   fly-speed       — скорость полёта (0.1 = как в творческом режиме, от 0.01 до 1.0)
+#   fuel-per-second — сколько единиц топлива сгорает за секунду полёта
+#   particle        — частицы выхлопа: FLAME, SOUL_FIRE_FLAME, END_ROD, FIREWORK, ELECTRIC_SPARK ...
+#   model           — item_model для ресурс-пака (пусто — обычный нагрудник)
+# В name и lore работают подстановки:
+#   <speed> — скорость в блоках/сек, <consumption> — расход в секунду, <height> — высота подброса,
+#   <time_redstone>, <time_redstone_block>, <time_glowstone> — секунд полёта на одном предмете топлива.
+jetpacks:
+  weak:
+    name: "<gradient:#d7dee4:#8a97a3>Слабый джетпак</gradient>"
+    material: IRON_CHESTPLATE
+    fly-speed: 0.05
+    fuel-per-second: 1.0
+    particle: FLAME
+    model: ""
+    lore:
+      - "<dark_gray>Уровень: <gray>Слабый"
+      - ""
+      - "<gray>Скорость полёта: <white>~<speed> блоков/сек"
+      - "<gray>Расход топлива: <white><consumption> ед./сек"
+      - "<gray>Редстоун: <white><time_redstone> сек</white> полёта"
+      - "<gray>Блок редстоуна: <white><time_redstone_block> сек</white> полёта"
+      - "<gray>Блок светокамня: <white><time_glowstone> сек</white> полёта"
+      - ""
+      - "<gold>Shift + Прыжок</gold><gray> — взлететь на <white><height></white> бл."
+      - "<gray>Приземлиться + <gold>Shift + Прыжок</gold><gray> — выключить"
+  medium:
+    name: "<gradient:#6ff3ff:#2f8bff>Средний джетпак</gradient>"
+    material: DIAMOND_CHESTPLATE
+    fly-speed: 0.08
+    fuel-per-second: 0.8
+    particle: SOUL_FIRE_FLAME
+    model: ""
+    lore:
+      - "<dark_gray>Уровень: <aqua>Средний"
+      - ""
+      - "<gray>Скорость полёта: <white>~<speed> блоков/сек"
+      - "<gray>Расход топлива: <white><consumption> ед./сек"
+      - "<gray>Редстоун: <white><time_redstone> сек</white> полёта"
+      - "<gray>Блок редстоуна: <white><time_redstone_block> сек</white> полёта"
+      - "<gray>Блок светокамня: <white><time_glowstone> сек</white> полёта"
+      - ""
+      - "<gold>Shift + Прыжок</gold><gray> — взлететь на <white><height></white> бл."
+      - "<gray>Приземлиться + <gold>Shift + Прыжок</gold><gray> — выключить"
+  high:
+    name: "<gradient:#ff8af5:#8a5cff>Высокий джетпак</gradient>"
+    material: NETHERITE_CHESTPLATE
+    fly-speed: 0.12
+    fuel-per-second: 0.6
+    particle: END_ROD
+    model: ""
+    lore:
+      - "<dark_gray>Уровень: <light_purple>Высокий"
+      - ""
+      - "<gray>Скорость полёта: <white>~<speed> блоков/сек"
+      - "<gray>Расход топлива: <white><consumption> ед./сек"
+      - "<gray>Редстоун: <white><time_redstone> сек</white> полёта"
+      - "<gray>Блок редстоуна: <white><time_redstone_block> сек</white> полёта"
+      - "<gray>Блок светокамня: <white><time_glowstone> сек</white> полёта"
+      - ""
+      - "<gold>Shift + Прыжок</gold><gray> — взлететь на <white><height></white> бл."
+      - "<gray>Приземлиться + <gold>Shift + Прыжок</gold><gray> — выключить"
+
+# Детали для крафта джетпаков (сами рецепты — в recipes.yml).
+#   model — как деталь выглядит (item_model): любой предмет игры или модель из ресурс-пака.
+components:
+  control_chip:
+    name: "<gold>Микросхема управления"
+    model: "minecraft:comparator"
+    lore:
+      - "<gray>Мозг любого джетпака."
+      - ""
+      - "<dark_gray>Деталь джетпака • /jetpack recipes"
+  fuel_tank:
+    name: "<red>Топливный бак"
+    model: "minecraft:cauldron"
+    lore:
+      - "<gray>Подаёт редстоун и светокамень в двигатели."
+      - ""
+      - "<dark_gray>Деталь джетпака • /jetpack recipes"
+  jet_engine:
+    name: "<gray>Реактивный двигатель"
+    model: "minecraft:blast_furnace"
+    lore:
+      - "<gray>Тяга слабого джетпака."
+      - ""
+      - "<dark_gray>Деталь джетпака • /jetpack recipes"
+  reinforced_engine:
+    name: "<aqua>Усиленный двигатель"
+    model: "minecraft:dispenser"
+    lore:
+      - "<gray>Тяга среднего джетпака."
+      - ""
+      - "<dark_gray>Деталь джетпака • /jetpack recipes"
+  nav_module:
+    name: "<aqua>Навигационный модуль"
+    model: "minecraft:recovery_compass"
+    lore:
+      - "<gray>Держит курс и высоту."
+      - ""
+      - "<dark_gray>Деталь джетпака • /jetpack recipes"
+  plasma_engine:
+    name: "<light_purple>Плазменный двигатель"
+    model: "minecraft:respawn_anchor"
+    lore:
+      - "<gray>Тяга высокого джетпака."
+      - ""
+      - "<dark_gray>Деталь джетпака • /jetpack recipes"
+  energy_core:
+    name: "<light_purple>Энергоядро"
+    model: "minecraft:beacon"
+    lore:
+      - "<gray>Сердце высокого джетпака."
+      - ""
+      - "<dark_gray>Деталь джетпака • /jetpack recipes"
+
+# Сообщения. Пустая строка "" — сообщение не отправляется.
+messages:
+  prefix: "<dark_gray>[<gradient:#8a5cff:#3fd0ff>Джетпак</gradient>]</dark_gray> "
+  enabled: "<green>Джетпак включён! <gray>Чтобы выключить — приземлитесь и нажмите <gold>Shift + Прыжок</gold>."
+  disabled: "<yellow>Джетпак выключен."
+  no-fuel: "<red>Нет топлива! Положите в инвентарь редстоун или блок светокамня."
+  out-of-fuel: "<red>Топливо закончилось! Аварийное снижение..."
+  removed: "<red>Джетпак снят! Аварийное снижение..."
+  land-first: "<yellow>Сначала приземлитесь на блок, потом нажмите <gold>Shift + Прыжок</gold>."
+  no-permission: "<red>У вас нет права пользоваться джетпаком."
+  disabled-world: "<red>В этом мире джетпаки не работают."
+  cant-use-now: "<red>Сейчас джетпак включить нельзя."
+  # Индикатор над хотбаром во время полёта: <tier> — название джетпака, <time> — на сколько хватит топлива.
+  hud: "<tier> <dark_gray>|</dark_gray> <gray>Топливо:</gray> <time>"
+  hud-ground: "<tier> <dark_gray>|</dark_gray> <gray>Топливо:</gray> <time> <dark_gray>|</dark_gray> <yellow>Shift + Прыжок — выключить"
+  reloaded: "<green>Конфигурация и рецепты перезагружены."
+  given: "<green>Выдано <white><amount> ×</white> <item> <green>игроку <white><player></white>."
+  unknown-item: "<red>Неизвестный предмет <white><id></white>. Доступно: <white><ids></white>."
+  only-players: "<red>Эта команда только для игроков."
+  help:
+    - "<gradient:#8a5cff:#3fd0ff><bold>LunarixJackpack</bold></gradient>"
+    - "<gold>/jetpack recipes</gold> <gray>— рецепты джетпаков и деталей"
+    - "<gold>Shift + Прыжок</gold> <gray>в джетпаке — взлёт, на земле — выключение"
+    - "<gray>Топливо: <red>редстоун</red>, <red>блок редстоуна</red> или <yellow>блок светокамня</yellow>"
+  help-admin:
+    - "<gold>/jetpack give игрок предмет [кол-во]</gold> <gray>— выдать джетпак или деталь"
+    - "<gold>/jetpack reload</gold> <gray>— перезагрузить config.yml и recipes.yml"
+  menu-title: "<dark_gray>Рецепты джетпаков"
+  recipe-title: "<dark_gray>Рецепт:</dark_gray> <item>"
+  menu-open-hint:
+    - ""
+    - "<yellow>Нажмите, чтобы посмотреть рецепт"
+  menu-ingredient-hint:
+    - ""
+    - "<yellow>Нажмите — рецепт этой детали"
+  menu-workbench: "<gray>Собирается на верстаке"
+  menu-back: "<yellow>← Назад"
+  menu-info-name: "<gold>Как летать"
+  menu-info-lore:
+    - "<gray>1. Наденьте джетпак в слот нагрудника."
+    - "<gray>2. Возьмите топливо: <red>редстоун</red> или <yellow>блок светокамня</yellow>."
+    - "<gray>3. <gold>Shift + Прыжок</gold> — взлёт на <white><height></white> блоков."
+    - "<gray>   Пробел — вверх, Shift — вниз."
+    - "<gray>4. Приземлитесь и снова нажмите <gold>Shift + Прыжок</gold>,"
+    - "<gray>   чтобы выключить джетпак и не тратить топливо."

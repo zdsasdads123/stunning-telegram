@@ -1,0 +1,14 @@
+name: LunarixJackpack
+version: '${project.version}'
+main: ru.lunarix.jackpack.LunarixJackpack
+api-version: '1.21.11'
+description: '${project.description}'
+authors: [Lunarix]
+
+permissions:
+  lunarixjackpack.use:
+    description: Включать джетпак (Shift + Прыжок)
+    default: true
+  lunarixjackpack.admin:
+    description: Команды /jetpack give и /jetpack reload
+    default: op
