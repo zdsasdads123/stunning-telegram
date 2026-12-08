@@ -1,0 +1,167 @@
+# ─────────────────────────────────────────────────────────────
+#  LunarixPVO — ПВО, которая сбивает игроков, летающих или идущих рядом.
+#  Владелец ПВО и его друзья (/pvo friend add <ник>) никогда не атакуются.
+#  Тексты используют MiniMessage: https://docs.advntr.dev/minimessage/format.html
+# ─────────────────────────────────────────────────────────────
+
+visual:
+  # Как показывать ПВО в мире:
+  #   auto        — BetterModel (если установлен и модель загружена), иначе 3D-предмет ItemsAdder, иначе material
+  #   bettermodel — только BetterModel
+  #   itemsadder  — 3D-предмет ItemsAdder на ItemDisplay
+  #   vanilla     — обычный предмет (material) на ItemDisplay
+  mode: auto
+  # С какого расстояния игроки видят модель BetterModel (в блоках)
+  view-distance: 64
+
+# При первом запуске скопировать модели в папки плагинов (существующие файлы не перезаписываются)
+install:
+  bettermodel: true   # -> plugins/BetterModel/models/lunarixpvo_*.bbmodel
+  itemsadder: true    # -> plugins/ItemsAdder/contents/lunarixpvo (потом выполните /iazip)
+
+# Как часто ПВО ищут цели (в тиках, 20 = 1 секунда)
+scan-interval: 4
+
+targets:
+  players: true
+  hostile-mobs: false        # враждебные мобы (фантомы, гасты и т.д.)
+  flying: true               # летящие: элитры, /fly
+  walking: true              # идущие по земле
+  prioritize-flying: true    # сначала стрелять по летящим
+  require-line-of-sight: true
+
+# Что происходит с летящей целью при попадании ракеты
+shoot-down:
+  stop-elytra: true          # сложить элитры
+  stop-flight: true          # выключить /fly
+  ground-ticks: 60           # столько тиков после попадания нельзя снова раскрыть элитры или включить полёт
+
+placement:
+  max-per-player: 3          # 0 — без лимита; право lunarixpvo.admin снимает лимит
+  min-distance: 3.0          # минимальное расстояние между ПВО
+  require-solid-ground: true
+  collision: true            # невидимый барьер, чтобы сквозь ПВО нельзя было пройти
+  disabled-worlds: []
+
+durability:
+  explosion-damage: 30.0     # урон ПВО от взрыва в эпицентре (0 — взрывы не повреждают ПВО)
+  explosion-radius: 5.0
+  drop-item-on-destroy: false
+
+friends:
+  max: 20
+
+# Уровни ПВО. От уровня зависят урон, дальность, скорострельность и прочность.
+#   range         — дальность обнаружения и стрельбы (блоки)
+#   damage        — урон одной ракеты (2 = 1 сердце)
+#   cooldown      — тиков между ракетами
+#   missile-speed — скорость ракеты (блоков за тик)
+#   health        — прочность ПВО (урон от ударов игроков и взрывов)
+#   muzzle-height — высота вылета ракет над блоком
+#   bettermodel   — имя модели BetterModel (файл models/<имя>.bbmodel)
+#   itemsadder    — id предмета ItemsAdder (namespace:id)
+#   material      — предмет, если ItemsAdder нет
+tiers:
+  weak:
+    name: "<green>ПВО «Слабая»"
+    lore:
+      - "<gray>Урон: <white><damage></white>  Дальность: <white><range></white> бл."
+      - "<gray>Перезарядка: <white><cooldown></white> с  Прочность: <white><max_health></white>"
+      - ""
+      - "<yellow>ПКМ по блоку</yellow> <gray>— установить"
+      - "<yellow>Shift + ПКМ по ПВО</yellow> <gray>— забрать"
+    range: 16
+    damage: 4.0
+    cooldown: 40
+    missile-speed: 1.2
+    health: 40
+    muzzle-height: 0.85
+    hitbox: { width: 1.1, height: 1.3 }
+    bettermodel: lunarixpvo_weak
+    itemsadder: "lunarixpvo:pvo_weak"
+    material: DISPENSER
+  medium:
+    name: "<yellow>ПВО «Средняя»"
+    lore:
+      - "<gray>Урон: <white><damage></white>  Дальность: <white><range></white> бл."
+      - "<gray>Перезарядка: <white><cooldown></white> с  Прочность: <white><max_health></white>"
+      - ""
+      - "<yellow>ПКМ по блоку</yellow> <gray>— установить"
+      - "<yellow>Shift + ПКМ по ПВО</yellow> <gray>— забрать"
+    range: 28
+    damage: 7.0
+    cooldown: 30
+    missile-speed: 1.6
+    health: 80
+    muzzle-height: 0.8
+    hitbox: { width: 1.2, height: 1.4 }
+    bettermodel: lunarixpvo_medium
+    itemsadder: "lunarixpvo:pvo_medium"
+    material: OBSERVER
+  strong:
+    name: "<red>ПВО «Мощная»"
+    lore:
+      - "<gray>Урон: <white><damage></white>  Дальность: <white><range></white> бл."
+      - "<gray>Перезарядка: <white><cooldown></white> с  Прочность: <white><max_health></white>"
+      - ""
+      - "<yellow>ПКМ по блоку</yellow> <gray>— установить"
+      - "<yellow>Shift + ПКМ по ПВО</yellow> <gray>— забрать"
+    range: 40
+    damage: 11.0
+    cooldown: 20
+    missile-speed: 2.2
+    health: 150
+    muzzle-height: 0.85
+    hitbox: { width: 1.5, height: 1.6 }
+    bettermodel: lunarixpvo_strong
+    itemsadder: "lunarixpvo:pvo_strong"
+    material: CRAFTER
+
+messages:
+  prefix: "<dark_gray>[<aqua>ПВО</aqua>]</dark_gray> "
+  help: |-
+    <aqua>LunarixPVO</aqua> <gray>— команды:
+    <white>/pvo friend add [ник]</white> <gray>— добавить друга (ваши ПВО не стреляют по нему)
+    <white>/pvo friend remove [ник]</white> <gray>— убрать друга
+    <white>/pvo friend list</white> <gray>— список друзей
+    <white>/pvo list</white> <gray>— ваши ПВО
+    <gray>Shift + ПКМ по своей ПВО — забрать её.
+  help-admin: |-
+    <white>/pvo give [игрок] [weak|medium|strong] [кол-во]</white> <gray>— выдать ПВО
+    <white>/pvo list [игрок]</white> <gray>— ПВО игрока
+    <white>/pvo reload</white> <gray>— перезагрузить конфиг
+  no-permission: "<prefix><red>Недостаточно прав."
+  player-only: "<prefix><red>Эта команда доступна только игрокам."
+  unknown-player: "<prefix><red>Игрок <white><player></white> не найден (он должен хотя бы раз зайти на сервер)."
+  unknown-tier: "<prefix><red>Нет такой ПВО: <white><tier></white>. Доступно: <white><tiers></white>"
+  invalid-amount: "<prefix><red>Неверное количество: <white><amount></white>"
+  given: "<prefix><green>Выдано <white><amount></white> × <tier><green> игроку <white><player></white>."
+  received: "<prefix><green>Вы получили <tier><green> × <white><amount></white>."
+  placed: "<prefix><green>Установлена <tier><green>. Она атакует всех, кроме вас и ваших друзей (<white>/pvo friend</white>)."
+  picked-up: "<prefix><yellow>Вы забрали <tier><yellow>."
+  world-disabled: "<prefix><red>В этом мире нельзя ставить ПВО."
+  cannot-place-here: "<prefix><red>Здесь нельзя поставить ПВО."
+  need-solid-ground: "<prefix><red>ПВО нужно ставить на твёрдый блок."
+  too-close: "<prefix><red>Слишком близко к другой ПВО."
+  no-build-permission: "<prefix><red>Вы не можете строить здесь."
+  limit-reached: "<prefix><red>Достигнут лимит ПВО: <white><max></white>."
+  info: "<prefix><tier> <gray>| Владелец: <white><owner></white> <gray>| Прочность: <white><health>/<max_health></white> <gray>| Дальность: <white><range></white> бл."
+  own-turret-hit: "<yellow>Это ПВО ваша или вашего друга. Shift + ПКМ — забрать (только владелец)."
+  turret-health: "<red>ПВО игрока <white><owner></white>: <white><health></white>/<max_health> ❤"
+  turret-destroyed: "<prefix><red>Ваша <tier><red> на <white><x> <y> <z></white> уничтожена<attacker>."
+  turret-destroyed-attacker: "<red> игроком <white><player></white>"
+  destroyed-by-you: "<prefix><green>Вы уничтожили ПВО игрока <white><owner></white>."
+  shot-down: "<red><bold>Вас сбила ПВО!</bold> <gray>Элитры и полёт недоступны пару секунд."
+  item-damaged: "<red>Повреждена: <health>/<max_health>"
+  friend-added: "<prefix><green><white><player></white> теперь ваш друг — ваши ПВО не будут по нему стрелять."
+  friend-removed: "<prefix><yellow><white><player></white> удалён из друзей ПВО."
+  friend-already: "<prefix><yellow><white><player></white> уже в друзьях."
+  friend-not-found: "<prefix><yellow><white><player></white> нет в списке друзей."
+  friend-self: "<prefix><red>Нельзя добавить в друзья самого себя."
+  friend-limit: "<prefix><red>Слишком много друзей (максимум <white><max></white>)."
+  friend-list: "<prefix><gray>Друзья ПВО (<white><count></white>): <white><list>"
+  friend-list-empty: "<prefix><gray>Список друзей пуст. Добавить: <white>/pvo friend add [ник]"
+  list-header: "<prefix><gray>ПВО игрока <white><player></white> (<white><count></white>):"
+  list-entry: "<gray> • <tier> <gray><world> <white><x> <y> <z></white> <gray>❤ <white><health>/<max_health>"
+  list-empty: "<prefix><gray>Установленных ПВО нет."
+  reloaded: "<prefix><green>Конфиг перезагружен."

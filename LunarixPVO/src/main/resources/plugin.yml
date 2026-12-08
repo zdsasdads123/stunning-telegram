@@ -1,0 +1,27 @@
+name: LunarixPVO
+version: '${project.version}'
+main: ru.lunarix.pvo.LunarixPVO
+api-version: '1.21.4'
+description: ПВО трёх уровней, сбивающая летающих и идущих рядом игроков. 3D-модели для BetterModel и ItemsAdder.
+authors: [Lunarix]
+softdepend: [BetterModel, ItemsAdder]
+
+commands:
+  pvo:
+    description: Управление ПВО
+    usage: /pvo help
+    aliases: [lunarixpvo]
+
+permissions:
+  lunarixpvo.place:
+    description: Ставить ПВО
+    default: true
+  lunarixpvo.friend:
+    description: Управлять списком друзей ПВО
+    default: true
+  lunarixpvo.admin:
+    description: Выдача ПВО, перезагрузка, снятие чужих ПВО, без лимита
+    default: op
+  lunarixpvo.bypass:
+    description: ПВО никогда не атакуют этого игрока
+    default: false
