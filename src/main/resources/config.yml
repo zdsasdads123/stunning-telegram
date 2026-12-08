@@ -1,0 +1,128 @@
+# ╔══════════════════════════════════════════════════════════════╗
+# ║                        LunarixReferal                        ║
+# ╚══════════════════════════════════════════════════════════════╝
+#
+# Новичок пишет /ref <ник> и указывает, кто его пригласил.
+# Пригласивший получает награды за 5, 10, 25 ... приглашённых (секция milestones)
+# и, если нужно, за каждого приглашённого (rewards.per-referral).
+#
+# Сообщения в формате MiniMessage: https://docs.advntr.dev/minimessage/format
+#   <green>зелёный</green>, <#ff8800>HEX-цвет</#ff8800>, <bold>жирный</bold>,
+#   <gradient:#8f6bff:#c9a8ff>градиент</gradient>
+# Пустая строка "" — сообщение не отправляется.
+# После изменений: /ref reload
+
+settings:
+  # Сколько минут игрового времени у новичка есть, чтобы указать пригласившего.
+  # Не даёт старым игрокам «накручивать» рефералов друг другу. 0 — без ограничения.
+  max-playtime-minutes: 120
+  # Запретить, если IP новичка совпадает с IP пригласившего
+  # или с IP кого-то из уже приглашённых им игроков (защита от твинков).
+  same-ip-check: true
+  # Сколько строк показывать в /ref top
+  top-size: 10
+
+# Команды выполняются от имени консоли, «/» в начале не обязателен.
+# Можно выдавать что угодно: предметы, деньги (eco give %player% 1000),
+# донат-группы (lp user %player% parent addtemp vip 7d) и т. д.
+# message — сообщение получателю, broadcast — сообщение всему серверу.
+rewards:
+  # Награда новичку за то, что он указал пригласившего.
+  # %player% — ник новичка, %referrer% — ник пригласившего
+  invited:
+    commands:
+      - "give %player% minecraft:bread 16"
+    message: "%prefix%<green>Держи стартовый набор за то, что указал пригласившего!"
+    broadcast: ""
+
+  # Награда пригласившему за КАЖДОГО нового реферала (по умолчанию выключена).
+  # %player% — ник пригласившего, %count% — какой это по счёту реферал
+  per-referral:
+    commands: []
+    message: ""
+    broadcast: ""
+
+# Награды пригласившему за количество приглашённых.
+# Ключ — сколько нужно рефералов, ступеней может быть сколько угодно.
+# Каждая ступень выдаётся один раз. Если пригласивший был офлайн — получит при входе.
+# %player% — ник пригласившего, %count% — число рефералов этой ступени
+milestones:
+  5:
+    commands:
+      - "give %player% minecraft:diamond 5"
+    message: "%prefix%<green>Ты пригласил <gold>%count%</gold> игроков! Награда: <aqua>5 алмазов</aqua>."
+    broadcast: ""
+  10:
+    commands:
+      - "give %player% minecraft:diamond 16"
+      - "give %player% minecraft:golden_apple 8"
+    message: "%prefix%<green>Ты пригласил <gold>%count%</gold> игроков! Награда: <aqua>16 алмазов</aqua> и <yellow>8 золотых яблок</yellow>."
+    broadcast: "%prefix%<gold>%player%</gold> <yellow>пригласил на сервер уже <gold>%count%</gold> игроков!"
+  25:
+    commands:
+      - "give %player% minecraft:netherite_ingot 2"
+    message: "%prefix%<green>Ты пригласил <gold>%count%</gold> игроков! Награда: <dark_purple>2 незеритовых слитка</dark_purple>."
+    broadcast: "%prefix%<gold>%player%</gold> <yellow>пригласил на сервер уже <gold>%count%</gold> игроков!"
+  50:
+    commands:
+      - "give %player% minecraft:enchanted_golden_apple 3"
+      - "give %player% minecraft:netherite_ingot 4"
+    message: "%prefix%<green>Ты пригласил <gold>%count%</gold> игроков! Награда: <light_purple>3 зачарованных яблока</light_purple> и <dark_purple>4 незеритовых слитка</dark_purple>."
+    broadcast: "%prefix%<gold>%player%</gold> <yellow>пригласил на сервер уже <gold>%count%</gold> игроков!"
+  100:
+    commands:
+      - "give %player% minecraft:elytra 1"
+      - "give %player% minecraft:netherite_ingot 8"
+    message: "%prefix%<green>Ты пригласил <gold>%count%</gold> игроков! Награда: <white>элитры</white> и <dark_purple>8 незеритовых слитков</dark_purple>."
+    broadcast: "%prefix%<gold>%player%</gold> <yellow>пригласил на сервер уже <gold>%count%</gold> игроков! Легенда!"
+
+messages:
+  prefix: "<dark_gray>[<gradient:#8f6bff:#c9a8ff>Рефералы</gradient>]</dark_gray> "
+
+  referrer-set: "%prefix%<green>Готово! Ты указал, что тебя пригласил <gold>%referrer%</gold>."
+  new-referral: "%prefix%<green>Игрок <gold>%player%</gold> указал тебя как пригласившего! Всего приглашено: <gold>%count%</gold>."
+  offline-referrals: "%prefix%<green>Пока тебя не было, новых рефералов: <gold>+%amount%</gold>. Всего приглашено: <gold>%count%</gold>."
+
+  already-has-referrer: "%prefix%<red>Ты уже указал пригласившего: <gold>%referrer%</gold>."
+  too-late: "%prefix%<red>Указать пригласившего можно только в первые <gold>%minutes%</gold> мин. игры на сервере."
+  player-not-found: "%prefix%<red>Игрок <gold>%name%</gold> не найден. Он должен хотя бы раз зайти на сервер."
+  self-referral: "%prefix%<red>Нельзя указать самого себя."
+  cyclic-referral: "%prefix%<red>Нельзя указать игрока, которого пригласил ты сам."
+  same-ip: "%prefix%<red>Нельзя: твой IP совпадает с IP этого игрока или кого-то из приглашённых им."
+  players-only: "%prefix%<red>Эту команду может использовать только игрок."
+  no-permission: "%prefix%<red>Недостаточно прав."
+
+  # /ref — своя статистика. %referrer% и %next% берутся из трёх строк ниже
+  stats:
+    - "<dark_gray><strikethrough>                                                  </strikethrough>"
+    - " <gradient:#8f6bff:#c9a8ff><bold>Реферальная система</bold></gradient>"
+    - " <gray>Тебя пригласил: <white>%referrer%"
+    - " <gray>Ты пригласил игроков: <gold>%count%"
+    - " <gray>Следующая награда: %next%"
+    - ""
+    - " <gray>Указать пригласившего: <yellow>/ref <ник>"
+    - " <gray>Топ пригласивших: <yellow>/ref top"
+    - "<dark_gray><strikethrough>                                                  </strikethrough>"
+  no-referrer: "<gray>не указан</gray>"
+  next-reward: "<gold>%milestone%</gold> <gray>рефералов (осталось %left%)</gray>"
+  no-next-reward: "<gray>все награды получены</gray>"
+
+  # /ref top
+  top-header: "%prefix%<gradient:#8f6bff:#c9a8ff><bold>Топ пригласивших</bold></gradient>"
+  top-line: " <gray>%place%.</gray> <white>%name%</white> <dark_gray>—</dark_gray> <gold>%count%</gold>"
+  top-empty: "%prefix%<gray>Пока никто никого не пригласил."
+
+  # Админские команды
+  admin-help:
+    - "%prefix%<gray>Команды администратора:"
+    - " <yellow>/ref reload</yellow> <dark_gray>—</dark_gray> <gray>перезагрузить конфиг"
+    - " <yellow>/ref info <ник></yellow> <dark_gray>—</dark_gray> <gray>статистика игрока"
+    - " <yellow>/ref reset <ник></yellow> <dark_gray>—</dark_gray> <gray>сбросить пригласившего (выданные награды остаются)"
+  info:
+    - "%prefix%<gray>Игрок <white>%name%</white>:"
+    - " <gray>Пригласивший: <white>%referrer%"
+    - " <gray>Приглашено: <gold>%count%"
+    - " <gray>Следующая награда: %next%"
+  reloaded: "%prefix%<green>Конфиг перезагружен."
+  reset-done: "%prefix%<green>У игрока <gold>%name%</gold> сброшен пригласивший (был <gold>%referrer%</gold>)."
+  reset-none: "%prefix%<red>У игрока <gold>%name%</gold> не указан пригласивший."

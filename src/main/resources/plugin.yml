@@ -1,0 +1,13 @@
+name: LunarixReferal
+version: '${project.version}'
+main: ru.lunarix.referal.LunarixReferal
+api-version: '1.21.11'
+description: Реферальная система с наградами за приглашённых игроков
+
+permissions:
+  lunarixreferal.use:
+    description: /ref, /ref <ник>, /ref top
+    default: true
+  lunarixreferal.admin:
+    description: /ref reload, /ref info <ник>, /ref reset <ник>
+    default: op
